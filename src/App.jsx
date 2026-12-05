@@ -3,26 +3,33 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import SelectedWork from "./components/SelectedWork";
+import OpenSourceSection from "./components/OpenSourceSection";
+import CpAndNow from "./components/CpAndNow";
+import Footer from "./components/Footer";
+import ProjectDetail from "./pages/ProjectDetail";
 
 function HomePage() {
   return (
     <main>
       <Hero />
       <About />
-      {/* Priority 2 & 3 sections go here next */}
+      <SelectedWork />
+      <OpenSourceSection />
+      <CpAndNow />
     </main>
   );
 }
 
 export default function App() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
   const toggleTheme = () =>
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
     <BrowserRouter>
@@ -30,7 +37,9 @@ export default function App() {
         <Navbar theme={theme} toggleTheme={toggleTheme} />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/work/:slug" element={<ProjectDetail />} />
         </Routes>
+        <Footer />
       </div>
     </BrowserRouter>
   );
