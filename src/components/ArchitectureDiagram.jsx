@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 
 export default function ArchitectureDiagram({ stages }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -12,7 +13,7 @@ export default function ArchitectureDiagram({ stages }) {
         backgroundColor: "var(--bg)",
       }}
     >
-      <div className="mb-3 flex items-center justify-between font-mono-tech text-[11px]">
+      <div className="mb-3.5 flex items-center justify-between font-mono-tech text-[11px]">
         <span style={{ color: "var(--muted)" }}>
           SYSTEM PIPELINE // CLICK NODE TO INSPECT
         </span>
@@ -21,82 +22,57 @@ export default function ArchitectureDiagram({ stages }) {
         </span>
       </div>
 
-      {/* Interactive SVG Pipeline */}
-      <svg
-        viewBox="0 0 680 96"
-        className="w-full overflow-visible"
-        role="img"
-        aria-label="Interactive system architecture diagram"
-      >
+      {/* Responsive Schematic Node Grid (Zero Text Overflow) */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {stages.map((stage, idx) => {
-          const x = idx * 172;
           const isSelected = idx === activeIdx;
 
           return (
-            <g
+            <button
               key={stage.id}
+              type="button"
               onClick={() => setActiveIdx(idx)}
-              className="cursor-pointer"
+              className="group relative flex cursor-pointer flex-col justify-between rounded-md border p-3 text-left transition-all"
+              style={{
+                borderColor: isSelected ? "var(--accent)" : "var(--border)",
+                backgroundColor: isSelected ? "var(--surface)" : "var(--bg)",
+                boxShadow: isSelected ? "0 0 0 1px var(--accent)" : "none",
+              }}
             >
-              {/* Connector arrow to next box */}
-              {idx < stages.length - 1 && (
-                <g>
-                  <line
-                    x1={x + 152}
-                    y1={44}
-                    x2={x + 170}
-                    y2={44}
-                    stroke={
-                      idx < activeIdx ? "var(--accent)" : "var(--border)"
-                    }
-                    strokeWidth="1.75"
+              <div className="mb-2 flex items-center justify-between">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{
+                    backgroundColor: isSelected ? "var(--accent)" : "var(--border)",
+                  }}
+                />
+                {idx < stages.length - 1 && (
+                  <ArrowRight
+                    className="h-3.5 w-3.5"
+                    style={{
+                      color: idx < activeIdx ? "var(--accent)" : "var(--muted)",
+                    }}
                   />
-                  <polygon
-                    points={`${x + 172},44 ${x + 165},40 ${x + 165},48`}
-                    fill={idx < activeIdx ? "var(--accent)" : "var(--border)"}
-                  />
-                </g>
-              )}
+                )}
+              </div>
 
-              {/* Stage Node Box */}
-              <rect
-                x={x}
-                y={12}
-                width={152}
-                height={64}
-                rx={6}
-                fill={isSelected ? "var(--surface)" : "var(--bg)"}
-                stroke={isSelected ? "var(--accent)" : "var(--border)"}
-                strokeWidth={isSelected ? "2" : "1.25"}
-              />
-
-              {/* Active indicator dot */}
-              <circle
-                cx={x + 14}
-                cy={28}
-                r={3.5}
-                fill={isSelected ? "var(--accent)" : "var(--border)"}
-              />
-
-              {/* Stage Label */}
-              <text
-                x={x + 14}
-                y={52}
-                fill="var(--ink)"
-                fontSize="11.5"
-                fontFamily="JetBrains Mono, monospace"
-                fontWeight={isSelected ? "600" : "400"}
+              <span
+                className="font-mono-tech text-xs leading-snug"
+                style={{
+                  color: "var(--ink)",
+                  fontWeight: isSelected ? 600 : 400,
+                }}
               >
                 {stage.label}
-              </text>
-            </g>
+              </span>
+            </button>
           );
         })}
-      </svg>
+      </div>
 
       {/* Active Node Explanation Readout */}
       <div
-        className="mt-3 rounded border px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm"
+        className="mt-3.5 rounded border px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm"
         style={{
           borderColor: "var(--border)",
           backgroundColor: "var(--surface)",

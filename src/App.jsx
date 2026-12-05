@@ -8,6 +8,7 @@ import OpenSourceSection from "./components/OpenSourceSection";
 import CpAndNow from "./components/CpAndNow";
 import Footer from "./components/Footer";
 import ProjectDetail from "./pages/ProjectDetail";
+import CommandPalette from "./components/CommandPalette";
 
 function HomePage() {
   return (
@@ -23,6 +24,7 @@ function HomePage() {
 
 export default function App() {
   const [theme, setTheme] = useState("dark");
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -34,7 +36,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen">
-        <Navbar theme={theme} toggleTheme={toggleTheme} />
+        <Navbar
+          theme={theme}
+          toggleTheme={toggleTheme}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+        <CommandPalette
+          open={paletteOpen}
+          setOpen={setPaletteOpen}
+          toggleTheme={toggleTheme}
+        />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/work/:slug" element={<ProjectDetail />} />

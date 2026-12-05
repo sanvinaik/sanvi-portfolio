@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
   return (
     <header
       className="sticky top-0 z-40 border-b backdrop-blur-md"
@@ -17,7 +17,7 @@ export default function Navbar({ theme, toggleTheme }) {
           00 // SANVI NAIK
         </Link>
 
-        <nav className="flex items-center gap-6 text-sm">
+        <nav className="flex items-center gap-5 text-sm">
           <a href="/#about" className="hidden sm:inline hover:opacity-70">
             About
           </a>
@@ -35,6 +35,21 @@ export default function Navbar({ theme, toggleTheme }) {
           </a>
 
           <button
+            type="button"
+            onClick={onOpenPalette}
+            title="Open Command Palette (Ctrl+K or /)"
+            className="hidden cursor-pointer rounded border px-2 py-1 font-mono-tech text-[11px] transition-opacity hover:opacity-80 sm:inline-block"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--bg)",
+              color: "var(--muted)",
+            }}
+          >
+            ⌘K
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
             className="font-mono-tech cursor-pointer rounded border px-2.5 py-1 text-[11px] tracking-wider uppercase transition-colors"
@@ -43,7 +58,7 @@ export default function Navbar({ theme, toggleTheme }) {
               backgroundColor: "var(--surface)",
             }}
           >
-            {theme === "light" ? "PAPER // LIGHT" : "LAB // DARK"}
+            {theme === "dark" ? "LAB // DARK" : "PAPER // CREAM"}
           </button>
         </nav>
       </div>
