@@ -1,17 +1,16 @@
 import { ArrowUpRight, GitPullRequest, GitMerge } from "lucide-react";
 import { OPEN_SOURCE } from "../data/portfolioData";
-import ArchitectureDiagram from "./ArchitectureDiagram";
 
 export default function OpenSourceSection() {
   return (
     <section
       id="opensource"
-      className="border-t"
+      className="bg-ledger-rules border-t"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
         {/* Header */}
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span
               className="font-mono-tech text-xs tracking-widest uppercase"
@@ -45,16 +44,11 @@ export default function OpenSourceSection() {
         </div>
 
         <p
-          className="mb-8 max-w-3xl text-base leading-relaxed"
+          className="mb-10 max-w-3xl text-base leading-relaxed"
           style={{ color: "var(--muted)" }}
         >
           {OPEN_SOURCE.summary}
         </p>
-
-        {/* Interactive Transaction Pipeline */}
-        <div className="mb-10">
-          <ArchitectureDiagram stages={OPEN_SOURCE.diagramStages} />
-        </div>
 
         {/* PR & JIRA Ledger */}
         <div

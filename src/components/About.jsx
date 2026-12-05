@@ -2,8 +2,11 @@ export default function About() {
   return (
     <section
       id="about"
-      className="border-t"
-      style={{ borderColor: "var(--border)" }}
+      className="bg-editorial-rails border-t"
+      style={{
+        borderColor: "var(--border)",
+        backgroundColor: "color-mix(in srgb, var(--surface) 40%, var(--bg))",
+      }}
     >
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-12">
         <div className="md:col-span-3">

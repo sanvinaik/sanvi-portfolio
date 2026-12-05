@@ -8,7 +8,10 @@ export default function CpAndNow() {
       <section
         id="cp"
         className="border-t"
-        style={{ borderColor: "var(--border)" }}
+        style={{
+          borderColor: "var(--border)",
+          backgroundColor: "color-mix(in srgb, var(--surface) 40%, var(--bg))",
+        }}
       >
         <div className="mx-auto max-w-5xl px-6 py-16">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -69,9 +72,12 @@ export default function CpAndNow() {
 
       {/* 05 // NOW */}
       <section
-        id="now"
+        id="cp"
         className="border-t"
-        style={{ borderColor: "var(--border)" }}
+        style={{
+          borderColor: "var(--border)",
+          backgroundColor: "color-mix(in srgb, var(--surface) 40%, var(--bg))",
+        }}
       >
         <div className="mx-auto grid max-w-5xl gap-8 px-6 py-16 md:grid-cols-12">
           <div className="md:col-span-4">

@@ -59,3 +59,19 @@ body {
   stroke-dashoffset: 0;
   animation: draw-stroke 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+/* Faint vertical margin rails for editorial prose sections (About & Now) */
+.bg-editorial-rails {
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 512px), color-mix(in srgb, var(--border) 45%, transparent) calc(50% - 512px), color-mix(in srgb, var(--border) 45%, transparent) calc(50% - 511px), transparent calc(50% - 511px)),
+    linear-gradient(to right, transparent calc(50% + 512px), color-mix(in srgb, var(--border) 45%, transparent) calc(50% + 512px), color-mix(in srgb, var(--border) 45%, transparent) calc(50% + 513px), transparent calc(50% + 513px));
+}
+
+/* Ultra-subtle horizontal ledger rules for Open Source PR log */
+.bg-ledger-rules {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--border) 28%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 100% 36px;
+}
