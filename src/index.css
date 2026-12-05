@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #faf8f3;
-  --surface: #f2efe7;
-  --ink: #161615;
-  --muted: #57554e;
-  --border: #d8d3c5;
-  --accent: #c84b31;
+  color-scheme: dark;
+  --bg: #1b1a17;
+  --surface: #24231f;
+  --ink: #efece4;
+  --muted: #a39f94;
+  --border: #35332d;
+  --accent: #d46046;
 }
 
-[data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #171a21;
-  --ink: #eceae4;
-  --muted: #98958c;
-  --border: #2a2e39;
-  --accent: #e06d53;
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8e0d0;
+  --surface: #ddd3c0;
+  --ink: #1b1a17;
+  --muted: #575247;
+  --border: #c5baa4;
+  --accent: #b8442a;
 }
 
 body {
@@ -32,4 +34,14 @@ body {
 
 .font-mono-tech {
   font-family: "JetBrains Mono", monospace;
+}
+
+/* True 1px architectural line grid with soft radial fade */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
 }
