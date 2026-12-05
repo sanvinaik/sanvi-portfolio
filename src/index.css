@@ -39,9 +39,8 @@ body {
 /* True 1px architectural line grid with soft radial fade */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
+    repeating-linear-gradient(30deg, color-mix(in srgb, var(--border) 40%, transparent) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(-30deg, color-mix(in srgb, var(--border) 40%, transparent) 0 1px, transparent 1px 44px);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
