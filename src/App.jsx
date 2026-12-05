@@ -3,8 +3,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import ExperienceSection from "./components/ExperienceSection";
 import SelectedWork from "./components/SelectedWork";
 import OpenSourceSection from "./components/OpenSourceSection";
+import TechStackSection from "./components/TechStackSection";
 import CpAndNow from "./components/CpAndNow";
 import Footer from "./components/Footer";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -15,8 +17,10 @@ function HomePage() {
     <main>
       <Hero />
       <About />
+      <ExperienceSection />
       <SelectedWork />
       <OpenSourceSection />
+      <TechStackSection />
       <CpAndNow />
     </main>
   );

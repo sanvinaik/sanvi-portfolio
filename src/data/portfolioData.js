@@ -1,3 +1,49 @@
+export const EXPERIENCE = [
+  {
+    id: "brainchain",
+    role: "Research Intern — Information Retrieval & Vector Systems",
+    organization: "BrainChain",
+    timeframe: "2026 — Present",
+    location: "Remote / Mumbai",
+    status: "RESEARCH INTERNSHIP",
+    summary:
+      "Designing and benchmarking a 3-stage asymmetric vector retrieval pipeline for collaborator and skill-need matchmaking—solving the mismatch between terse project queries and multi-faceted builder profiles.",
+    highlights: [
+      "Engineered an asymmetric dual-encoder + HNSW candidate recall stage that projects sparse problem statements and dense contributor histories into a unified latent space.",
+      "Built a complementary co-build graph re-weighting layer to reward missing skill coverage and mitigate hubness bias over duplicate keyword overlap.",
+      "Integrated a lightweight cross-encoder re-ranker over top-K candidates, significantly improving precision@5 while keeping end-to-end query latency under 100ms.",
+    ],
+    stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
+    diagramStages: [
+      {
+        id: "encode",
+        label: "01. Asymmetric Encoder",
+        detail:
+          "Projects terse problem statements and rich builder histories into a shared dual-encoder latent space.",
+      },
+      {
+        id: "hnsw",
+        label: "02. HNSW Candidate Recall",
+        detail:
+          "Retrieves top-K semantically adjacent profiles in sub-10ms using hierarchical navigable small-world graphs.",
+      },
+      {
+        id: "graph",
+        label: "03. Co-Build Graph Boost",
+        detail:
+          "Re-weights candidates using past collaboration topology and complementary stack coverage rather than duplicate overlap.",
+      },
+      {
+        id: "rerank",
+        label: "04. Cross-Encoder Rank",
+        detail:
+          "Scores top candidates jointly against query constraints to surface high-precision collaborator matches.",
+      },
+    ],
+    caseStudySlug: "brainchain",
+  },
+];
+
 export const PROJECTS = [
   {
     slug: "ai-git",
@@ -19,22 +65,26 @@ export const PROJECTS = [
       {
         id: "ingest",
         label: "01. Artifact Stream",
-        detail: "Reads raw .safetensors, .pt, or Parquet files via buffered streaming I/O without loading full multi-GB tensors into RAM.",
+        detail:
+          "Reads raw .safetensors, .pt, or Parquet files via buffered streaming I/O without loading full multi-GB tensors into RAM.",
       },
       {
         id: "chunk",
         label: "02. FastCDC Slicer",
-        detail: "Gear-hash rolling window cuts variable-size chunks (min 16KB, avg 64KB, max 256KB) so byte insertions don't shift downstream boundaries.",
+        detail:
+          "Gear-hash rolling window cuts variable-size chunks (min 16KB, avg 64KB, max 256KB) so byte insertions don't shift downstream boundaries.",
       },
       {
         id: "hash",
         label: "03. SHA-256 CAS",
-        detail: "Computes cryptographic digest per chunk; skips disk/object writes if digest already exists in the local or MinIO object store.",
+        detail:
+          "Computes cryptographic digest per chunk; skips disk/object writes if digest already exists in the local or MinIO object store.",
       },
       {
         id: "manifest",
         label: "04. SQLite Commit DAG",
-        detail: "Records ordered chunk lists, commit parentage, and branch refs in an atomic SQLite WAL database for O(1) checkout lookups.",
+        detail:
+          "Records ordered chunk lists, commit parentage, and branch refs in an atomic SQLite WAL database for O(1) checkout lookups.",
       },
     ],
     caseStudy: {
@@ -60,68 +110,8 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "brainchain",
-    index: "02",
-    title: "BrainChain Research",
-    subtitle: "3-Stage Asymmetric Vector Retrieval for Collaborator Matchmaking",
-    role: "Undergraduate Systems & IR Researcher",
-    timeframe: "2026",
-    status: "RESEARCH // PROTOTYPE",
-    stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
-    summary:
-      "Standard symmetric cosine similarity fails when matching a terse project need against a multi-faceted developer profile. Designed a 3-stage asymmetric retrieval pipeline combining dense capability embeddings, graph neighborhood expansion, and cross-encoder re-ranking.",
-    metrics: [
-      { label: "PIPELINE", value: "3-Stage Hybrid" },
-      { label: "INDEX", value: "Asymmetric HNSW" },
-      { label: "TASK", value: "Skill-Need Matching" },
-    ],
-    diagramStages: [
-      {
-        id: "encode",
-        label: "01. Asymmetric Encoder",
-        detail: "Projects sparse problem statements and rich builder histories into a shared dual-encoder latent space.",
-      },
-      {
-        id: "hnsw",
-        label: "02. HNSW Candidate Recall",
-        detail: "Retrieves top-K semantically adjacent profiles in sub-10ms using hierarchical navigable small-world graphs.",
-      },
-      {
-        id: "graph",
-        label: "03. Co-Build Graph Boost",
-        detail: "Re-weights candidates using past collaboration topology and complementary stack coverage rather than duplicate overlap.",
-      },
-      {
-        id: "rerank",
-        label: "04. Cross-Encoder Rank",
-        detail: "Scores top candidates jointly against query constraints to surface high-precision collaborator matches.",
-      },
-    ],
-    caseStudy: {
-      problem:
-        "Keyword search misses builders with transferable systems skills, while naive embedding similarity matches people who look identical on paper rather than people whose skills complement a project's missing pieces.",
-      constraints:
-        "Low query latency (<100ms end-to-end) with cold-start profiles that have minimal text descriptions.",
-      architecture:
-        "Three-stage funnel: (1) Asymmetric bi-encoder HNSW recall, (2) Complementary skill-gap scoring over repository/project graphs, and (3) Lightweight cross-encoder re-ranking.",
-      tradeoffs:
-        "Separated recall (bi-encoder) from fine-grained interaction (cross-encoder) so expensive attention runs only on the top 25 candidates instead of the entire index.",
-      challenges:
-        "Preventing popular generalists from dominating top-K results—mitigated via hubness normalization on embedding cosine distances.",
-      impact:
-        "Significantly higher precision@5 on curated project-to-builder benchmark pairs compared to single-stage dense retrieval.",
-      learned:
-        "In retrieval systems, representation asymmetry and post-retrieval normalization matter just as much as the underlying embedding model.",
-      nextSteps:
-        "Evaluating learned sparse-dense hybrid weights (SPLADE + dense) for exact framework/library matching.",
-    },
-    links: {
-      repo: "https://github.com/",
-    },
-  },
-  {
     slug: "cp-compass",
-    index: "03",
+    index: "02",
     title: "CP-Compass",
     subtitle: "Competitive Programming Telemetry & Post-Contest Reflection Engine",
     role: "Solo Builder",
@@ -139,22 +129,26 @@ export const PROJECTS = [
       {
         id: "sync",
         label: "01. Telemetry Sync",
-        detail: "Polls platform submission APIs and normalizes verdict codes, problem ratings, and algorithmic tags.",
+        detail:
+          "Polls platform submission APIs and normalizes verdict codes, problem ratings, and algorithmic tags.",
       },
       {
         id: "decay",
         label: "02. Weak-Tag Detector",
-        detail: "Computes weighted accuracy and retry count across DP, Graphs, Greedy, and Number Theory buckets.",
+        detail:
+          "Computes weighted accuracy and retry count across DP, Graphs, Greedy, and Number Theory buckets.",
       },
       {
         id: "reflect",
         label: "03. Mistake Ledger",
-        detail: "Links WA/TLE verdicts to structured root-cause tags (edge case, off-by-one, wrong greedy invariant).",
+        detail:
+          "Links WA/TLE verdicts to structured root-cause tags (edge case, off-by-one, wrong greedy invariant).",
       },
       {
         id: "queue",
         label: "04. Spaced Upsolve",
-        detail: "Schedules unsolved contest problems back into a daily upsolve queue based on rating delta.",
+        detail:
+          "Schedules unsolved contest problems back into a daily upsolve queue based on rating delta.",
       },
     ],
     caseStudy: {
@@ -176,42 +170,52 @@ export const PROJECTS = [
         "Adding automated virtual-contest pacing charts comparing first-AC timestamps against target rating percentiles.",
     },
     links: {
-      repo: "https://github.com/",
+      repo: "https://github.com/sanvinaik",
     },
   },
 ];
+
+export const EXTRA_CASE_STUDIES = [
+  {
+    slug: "brainchain",
+    index: "EXP-01",
+    title: "BrainChain Research",
+    subtitle: "3-Stage Asymmetric Vector Retrieval for Collaborator Matchmaking",
+    role: "Research Intern",
+    timeframe: "2026 — Present",
+    status: "RESEARCH INTERNSHIP",
+    stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
+    diagramStages: EXPERIENCE[0].diagramStages,
+    caseStudy: {
+      problem:
+        "Keyword search misses builders with transferable systems skills, while naive embedding similarity matches people who look identical on paper rather than people whose skills complement a project's missing pieces.",
+      constraints:
+        "Low query latency (<100ms end-to-end) with cold-start profiles that have minimal text descriptions.",
+      architecture:
+        "Three-stage funnel: (1) Asymmetric bi-encoder HNSW recall, (2) Complementary skill-gap scoring over repository/project graphs, and (3) Lightweight cross-encoder re-ranking.",
+      tradeoffs:
+        "Separated recall (bi-encoder) from fine-grained interaction (cross-encoder) so expensive attention runs only on the top 25 candidates instead of the entire index.",
+      challenges:
+        "Preventing popular generalists from dominating top-K results—mitigated via hubness normalization on embedding cosine distances.",
+      impact:
+        "Significantly higher precision@5 on curated project-to-builder benchmark pairs compared to single-stage dense retrieval.",
+      learned:
+        "In retrieval systems, representation asymmetry and post-retrieval normalization matter just as much as the underlying embedding model.",
+      nextSteps:
+        "Evaluating learned sparse-dense hybrid weights (SPLADE + dense) for exact framework/library matching.",
+    },
+    links: {
+      repo: "https://github.com/sanvinaik",
+    },
+  },
+];
+
 export const OPEN_SOURCE = {
   project: "Apache Fineract",
   tagline: "Enterprise Core Banking Engine · Java 21 · Spring Boot · JPA · Liquibase",
   repoUrl: "https://github.com/apache/fineract",
   summary:
     "Contributing bug fixes, persistence lifecycle flushes, scheduler retry safeguards, and multi-database integration tests (PostgreSQL & MariaDB) to Apache Fineract's core savings, loan, and accounting engines.",
-  diagramStages: [
-    {
-      id: "command",
-      label: "01. JAX-RS Command",
-      detail:
-        "Inbound backdated savings withdrawal or accrual job command enters the command-processing pipeline with idempotency keys.",
-    },
-    {
-      id: "invariant",
-      label: "02. Domain Invariants",
-      detail:
-        "Validates pivot-date boundaries, account balance rules, and transaction ordering inside a Spring transactional boundary.",
-    },
-    {
-      id: "flush",
-      label: "03. Persistence Flush",
-      detail:
-        "Enforces saveAllAndFlush() before downstream journal entry hooks run so generated database primary keys are guaranteed non-null.",
-    },
-    {
-      id: "gl",
-      label: "04. GL & CI Matrix",
-      detail:
-        "Posts balanced double-entry general ledger lines and verifies behavior across both PostgreSQL and MariaDB integration suites.",
-    },
-  ],
   contributions: [
     {
       ticket: "FINERACT-3363",
@@ -252,15 +256,55 @@ export const OPEN_SOURCE = {
   ],
 };
 
-export const CP_STATS = {
-  club: "VJTI Competitive Programming Club",
-  summary:
-    "Focused on algorithmic problem solving under strict time and memory constraints—graphs, dynamic programming, greedy invariants, and number theory.",
+export const TECH_STACK = [
+  {
+    category: "LANGUAGES",
+    items: ["C++", "Java 21", "Python", "SQL", "JavaScript (ES6+)", "C"],
+  },
+  {
+    category: "BACKEND & STORAGE",
+    items: [
+      "Spring Boot",
+      "FastAPI",
+      "JPA / Hibernate",
+      "PostgreSQL",
+      "MariaDB",
+      "SQLite (WAL)",
+      "Liquibase",
+      "MinIO / S3",
+    ],
+  },
+  {
+    category: "ML, IR & QUANTUM",
+    items: [
+      "PyTorch",
+      "SentenceTransformers",
+      "HNSW / Vector Search",
+      "OpenCV",
+      "NumPy",
+      "Google OR-Tools",
+      "IBM Qiskit",
+    ],
+  },
+  {
+    category: "SYSTEMS & TOOLING",
+    items: [
+      "Git / GitHub Actions",
+      "Gradle / Maven",
+      "Linux / PowerShell",
+      "FastCDC / CAS",
+      "React",
+      "Tailwind CSS",
+    ],
+  },
+];
+
+export const CP_AND_ACHIEVEMENTS = {
   platforms: [
     {
       name: "LeetCode",
       metric: "230+ Solved",
-      focus: "Graphs, DP, Trees & Sliding Window",
+      focus: "Graphs, Dynamic Programming, Trees & Sliding Window",
       url: "https://leetcode.com/",
     },
     {
@@ -272,24 +316,44 @@ export const CP_STATS = {
     {
       name: "Codeforces",
       metric: "Active",
-      focus: "Speed Implementation, Math & Greedy Proofs",
+      focus: "Speed Implementation, Math & Greedy Invariants",
       url: "https://codeforces.com/",
+    },
+  ],
+  achievements: [
+    {
+      badge: "PROJECT X // SELECTED",
+      title: "Selected for Project X — VJTI Technical Mentorship Program",
+      detail:
+        "Selected through multi-stage technical proposal review and interviews to build AI-Git—a standalone content-addressed version control engine for large AI/ML artifacts.",
+    },
+    {
+      badge: "CLUB SELECTION // VJTI",
+      title: "Selected Member — VJTI Competitive Programming Club",
+      detail:
+        "Selected into VJTI's Competitive Programming Club; actively solving algorithmic problem sets under strict constraints and organizing hands-on Git & open-source onboarding events for first-year students.",
+    },
+    {
+      badge: "OPEN SOURCE // APACHE",
+      title: "Upstream Contributor — Apache Fineract Core Banking",
+      detail:
+        "Authored and merged upstream bug fixes and integration tests across Fineract's savings and general ledger modules.",
     },
   ],
 };
 
 export const NOW_ITEMS = [
   {
+    tag: "RESEARCH INTERN",
+    text: "Benchmarking asymmetric bi-encoder + cross-encoder retrieval pipelines at BrainChain.",
+  },
+  {
     tag: "OPEN SOURCE",
     text: "Shipping savings accrual reversal fixes (FINERACT-3206) and loan domain refactors upstream in Apache Fineract.",
   },
   {
     tag: "SYSTEMS",
-    text: "Building out the standalone C++ FastCDC + SQLite storage engine for AI-Git.",
-  },
-  {
-    tag: "RESEARCH",
-    text: "Benchmarking asymmetric bi-encoder + cross-encoder retrieval pipelines for BrainChain.",
+    text: "Building out the standalone C++ FastCDC + SQLite storage engine for AI-Git under Project X.",
   },
   {
     tag: "ACADEMICS",

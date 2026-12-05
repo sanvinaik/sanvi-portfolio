@@ -18,8 +18,8 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
         </Link>
 
         <nav className="flex items-center gap-5 text-sm">
-          <a href="/#about" className="hidden sm:inline hover:opacity-70">
-            About
+          <a href="/#experience" className="hover:opacity-70">
+            Experience
           </a>
           <a href="/#work" className="hover:opacity-70">
             Work
@@ -27,11 +27,11 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
           <a href="/#opensource" className="hidden sm:inline hover:opacity-70">
             Open Source
           </a>
-          <a href="/#now" className="hover:opacity-70">
-            Now
+          <a href="/#stack" className="hidden md:inline hover:opacity-70">
+            Stack
           </a>
-          <a href="/#contact" className="hidden sm:inline hover:opacity-70">
-            Contact
+          <a href="/#achievements" className="hidden sm:inline hover:opacity-70">
+            Achievements
           </a>
 
           <button

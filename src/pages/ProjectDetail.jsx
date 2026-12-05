@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "../data/portfolioData";
+import { PROJECTS, EXTRA_CASE_STUDIES } from "../data/portfolioData";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const project = [...PROJECTS, ...EXTRA_CASE_STUDIES].find((p) => p.slug === slug);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -41,10 +41,9 @@ export default function ProjectDetail() {
         className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider hover:opacity-70"
         style={{ color: "var(--muted)" }}
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to Selected Work
+        <ArrowLeft className="h-3.5 w-3.5" /> Back to Portfolio
       </Link>
 
-      {/* Header */}
       <header className="mt-8 border-b pb-8" style={{ borderColor: "var(--border)" }}>
         <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs">
           <span style={{ color: "var(--accent)" }}>DOSSIER {project.index}</span>
@@ -89,12 +88,10 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      {/* Interactive Diagram */}
       <div className="my-10">
         <ArchitectureDiagram stages={project.diagramStages} />
       </div>
 
-      {/* 8 Structured Engineering Sections */}
       <div className="space-y-8">
         {sections.map((sec) => (
           <section

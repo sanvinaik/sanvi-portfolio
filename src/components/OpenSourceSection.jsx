@@ -9,14 +9,13 @@ export default function OpenSourceSection() {
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
-        {/* Header */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span
               className="font-mono-tech text-xs tracking-widest uppercase"
               style={{ color: "var(--muted)" }}
             >
-              03 // OPEN SOURCE
+              04 // OPEN SOURCE
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               {OPEN_SOURCE.project}
@@ -50,7 +49,6 @@ export default function OpenSourceSection() {
           {OPEN_SOURCE.summary}
         </p>
 
-        {/* PR & JIRA Ledger */}
         <div
           className="divide-y rounded-xl border"
           style={{

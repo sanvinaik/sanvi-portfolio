@@ -8,20 +8,22 @@ export default function SelectedWork() {
     <section
       id="work"
       className="border-t"
-      style={{ borderColor: "var(--border)" }}
+      style={{
+        borderColor: "var(--border)",
+        backgroundColor: "color-mix(in srgb, var(--surface) 40%, var(--bg))",
+      }}
     >
       <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
-        {/* Section Header */}
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span
               className="font-mono-tech text-xs tracking-widest uppercase"
               style={{ color: "var(--muted)" }}
             >
-              02 // SELECTED WORK
+              03 // SELECTED WORK
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              Systems, Retrieval &amp; Developer Tools
+              Systems, Storage &amp; Developer Tools
             </h2>
           </div>
           <p
@@ -32,7 +34,6 @@ export default function SelectedWork() {
           </p>
         </div>
 
-        {/* Project Cards */}
         <div className="space-y-10">
           {PROJECTS.map((project) => (
             <article
@@ -43,7 +44,6 @@ export default function SelectedWork() {
                 backgroundColor: "var(--surface)",
               }}
             >
-              {/* Top Meta Row + Immediate Repo Link */}
               <div
                 className="flex flex-wrap items-center justify-between gap-3 border-b pb-4 font-mono-tech text-xs"
                 style={{ borderColor: "var(--border)" }}
@@ -82,14 +82,16 @@ export default function SelectedWork() {
                         color: "var(--ink)",
                       }}
                     >
-                      <GitBranch className="h-3 w-3" style={{ color: "var(--accent)" }} />
+                      <GitBranch
+                        className="h-3 w-3"
+                        style={{ color: "var(--accent)" }}
+                      />
                       Repo <ArrowUpRight className="h-3 w-3" />
                     </a>
                   )}
                 </div>
               </div>
 
-              {/* Title + Summary + Metrics */}
               <div className="my-6 grid gap-6 md:grid-cols-12">
                 <div className="md:col-span-8">
                   <Link
@@ -115,7 +117,6 @@ export default function SelectedWork() {
                   </p>
                 </div>
 
-                {/* Right Spec Mini-Table */}
                 <div
                   className="self-start rounded-lg border p-3.5 font-mono-tech text-xs md:col-span-4"
                   style={{
@@ -134,10 +135,8 @@ export default function SelectedWork() {
                 </div>
               </div>
 
-              {/* Interactive Architecture Diagram */}
               <ArchitectureDiagram stages={project.diagramStages} />
 
-              {/* Bottom Tech Stack + Case Study CTA */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (

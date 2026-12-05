@@ -25,7 +25,7 @@ export default function Footer() {
           className="font-mono-tech text-xs tracking-widest uppercase"
           style={{ color: "var(--muted)" }}
         >
-          06 // CONTACT
+          08 // CONTACT
         </span>
 
         <h2 className="font-display mt-3 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
@@ -46,6 +46,7 @@ export default function Footer() {
           </a>
 
           <button
+            type="button"
             onClick={copyEmail}
             className="inline-flex cursor-pointer items-center gap-2 rounded border px-4 py-2.5 transition-opacity hover:opacity-80"
             style={{
@@ -67,7 +68,7 @@ export default function Footer() {
           </button>
 
           <a
-            href="https://github.com/"
+            href="https://github.com/sanvinaik"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 border-b pb-1 hover:opacity-70"
