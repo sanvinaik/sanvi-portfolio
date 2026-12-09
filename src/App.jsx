@@ -27,7 +27,7 @@ function HomePage() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
