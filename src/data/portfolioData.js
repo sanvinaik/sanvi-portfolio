@@ -1,17 +1,19 @@
 export const EXPERIENCE = [
   {
     id: "brainchain",
-    role: "Research Intern — Information Retrieval & Vector Systems",
-    organization: "BrainChain",
-    timeframe: "2026 — Present",
+    role: "Research Intern - Information Retrieval & Vector Systems",
+    organization: "Brainchain MPI People Pvt. Ltd.",
+    timeframe: "2026 - Present",
     location: "Remote / Mumbai",
     status: "RESEARCH INTERNSHIP",
+    offerLetterUrl:
+      "https://drive.google.com/file/d/1siE4M0uUOr4IPQeruvH35FqTIL4Ok1Ee/view?usp=sharing",
     summary:
-      "Designing and benchmarking a 3-stage asymmetric vector retrieval pipeline for collaborator and skill-need matchmaking—solving the mismatch between terse project queries and multi-faceted builder profiles.",
+      "Working on a 3-stage asymmetric vector retrieval pipeline for collaborator and skill-need matchmaking, addressing the gap between short project queries and detailed builder profiles.",
     highlights: [
-      "Engineered an asymmetric dual-encoder + HNSW candidate recall stage that projects sparse problem statements and dense contributor histories into a unified latent space.",
-      "Built a complementary co-build graph re-weighting layer to reward missing skill coverage and mitigate hubness bias over duplicate keyword overlap.",
-      "Integrated a lightweight cross-encoder re-ranker over top-K candidates, significantly improving precision@5 while keeping end-to-end query latency under 100ms.",
+      "Built an asymmetric dual-encoder and HNSW candidate recall stage to map short problem descriptions and longer contributor histories into the same latent space.",
+      "Added a co-build graph re-weighting step that rewards complementary skills and reduces hubness bias instead of relying only on keyword overlap.",
+      "Integrated a lightweight cross-encoder re-ranker over the top-K candidates to improve precision@5 while keeping query latency under 100ms.",
     ],
     stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
     diagramStages: [
@@ -19,25 +21,25 @@ export const EXPERIENCE = [
         id: "encode",
         label: "01. Asymmetric Encoder",
         detail:
-          "Projects terse problem statements and rich builder histories into a shared dual-encoder latent space.",
+          "Maps short problem statements and richer builder histories into a shared dual-encoder latent space.",
       },
       {
         id: "hnsw",
         label: "02. HNSW Candidate Recall",
         detail:
-          "Retrieves top-K semantically adjacent profiles in sub-10ms using hierarchical navigable small-world graphs.",
+          "Retrieves top-K semantically close profiles in under 10ms using hierarchical navigable small-world graphs.",
       },
       {
         id: "graph",
         label: "03. Co-Build Graph Boost",
         detail:
-          "Re-weights candidates using past collaboration topology and complementary stack coverage rather than duplicate overlap.",
+          "Re-weights candidates using past collaboration history and complementary stack coverage rather than duplicate overlap.",
       },
       {
         id: "rerank",
         label: "04. Cross-Encoder Rank",
         detail:
-          "Scores top candidates jointly against query constraints to surface high-precision collaborator matches.",
+          "Scores top candidates directly against query constraints to surface stronger collaborator matches.",
       },
     ],
     caseStudySlug: "brainchain",
@@ -51,57 +53,63 @@ export const PROJECTS = [
     title: "AI-Git",
     subtitle: "Content-Addressed Version Control for Large AI Models & Datasets",
     role: "Co-Creator & Systems Developer",
-    timeframe: "2026 — Present",
+    timeframe: "2026 - Present",
     status: "ACTIVE // STANDALONE ENGINE",
     stack: ["C++", "FastCDC", "SHA-256", "SQLite", "MinIO / S3", "Python CLI"],
     summary:
-      "Git chokes on multi-gigabyte model weights and dataset revisions because binary diffs explode repo history. AI-Git replaces line-based diffing with content-defined chunking (FastCDC) and content-addressable storage (CAS), deduplicating unchanged tensor blocks across checkpoints.",
+      "Git's object model and Git LFS are not designed specifically for versioning large AI artifacts, leading to heavy storage and transfer overhead when changes are localized to small portions of large files. AI-Git explores a content-addressed approach using FastCDC content-defined chunking so unchanged chunks can be identified and reused across artifact versions.",
     metrics: [
       { label: "CHUNKING", value: "FastCDC (Variable)" },
       { label: "ADDRESSING", value: "SHA-256 CAS" },
-      { label: "METADATA", value: "SQLite Manifest" },
+      { label: "MANIFEST", value: "SQLite + MinIO/S3" },
     ],
     diagramStages: [
       {
         id: "ingest",
-        label: "01. Artifact Stream",
+        label: "01. Artifact ingestion",
         detail:
-          "Reads raw .safetensors, .pt, or Parquet files via buffered streaming I/O without loading full multi-GB tensors into RAM.",
+          "Stream large files through buffered I/O without loading full multi-gigabyte tensors into RAM.",
       },
       {
         id: "chunk",
-        label: "02. FastCDC Slicer",
+        label: "02. FastCDC chunking",
         detail:
-          "Gear-hash rolling window cuts variable-size chunks (min 16KB, avg 64KB, max 256KB) so byte insertions don't shift downstream boundaries.",
+          "Identify content-defined chunk boundaries using a gear-hash rolling window so local edits do not shift downstream chunks.",
       },
       {
         id: "hash",
-        label: "03. SHA-256 CAS",
+        label: "03. SHA-256 content addressing",
         detail:
-          "Computes cryptographic digest per chunk; skips disk/object writes if digest already exists in the local or MinIO object store.",
+          "Generate cryptographic chunk identifiers and detect existing content to skip duplicate writes.",
       },
       {
         id: "manifest",
-        label: "04. SQLite Commit DAG",
+        label: "04. SQLite commit manifest",
         detail:
-          "Records ordered chunk lists, commit parentage, and branch refs in an atomic SQLite WAL database for O(1) checkout lookups.",
+          "Record ordered chunk references, commit parentage, and version relationships inside an ACID SQLite manifest.",
+      },
+      {
+        id: "remote",
+        label: "05. Remote storage",
+        detail:
+          "Push and retrieve content-addressed chunks through MinIO and S3-compatible object storage.",
       },
     ],
     caseStudy: {
       problem:
-        "Standard Git stores full binary blobs per commit or relies on Git LFS pointer files that lack sub-file deduplication. Fine-tuning a 7B model or appending rows to a dataset forces re-uploading gigabytes of mostly unchanged bytes.",
+        "Git's object model and Git LFS are not designed specifically for versioning large AI artifacts. While Git supports delta compression, large model checkpoints and evolving datasets can still result in substantial storage and transfer overhead, particularly when changes are localized to small portions of otherwise unchanged files. AI-Git explores a content-addressed approach using content-defined chunking, allowing unchanged chunks to be identified and reused across artifact versions.",
       constraints:
-        "Must run smoothly on consumer laptops without exhausting RAM, survive interrupted network pushes, and avoid heavy external daemons.",
+        "Needs to run smoothly on consumer laptops without exhausting RAM, survive interrupted network pushes, and avoid heavy external daemons.",
       architecture:
-        "A C++ core engine performs streaming FastCDC chunking and SHA-256 hashing, paired with a SQLite manifest tracking commit DAGs and chunk offsets, and pluggable local filesystem / MinIO S3-compatible remote storage.",
+        "A C++ core engine handles streaming FastCDC chunking and SHA-256 hashing, paired with a SQLite manifest tracking commit DAGs, branch refs, and ordered chunk mappings, plus pluggable local filesystem and MinIO S3-compatible remote storage.",
       tradeoffs:
-        "Chose FastCDC over Rabin fingerprinting for ~3x faster boundary detection with simpler gear tables, and SQLite over RocksDB to keep the binary portable with zero background compaction overhead.",
+        "Chose FastCDC over Rabin fingerprinting for faster boundary detection with simpler lookup tables. For local metadata, SQLite was chosen over an embedded key-value store like RocksDB because commit history, branch refs, and ordered chunk mappings map naturally to relational tables with SQL queries, ACID transactions, and straightforward single-file inspection during debugging.",
       challenges:
-        "Handling partial remote uploads cleanly without corrupting manifest state—solved by writing remote chunks to temporary keys and committing manifest rows only after all chunk digests verify.",
+        "Handling interrupted remote pushes without leaving the repository in a half-committed or dangling state. If a network drop occurs mid-upload, some chunks may reach object storage while the commit manifest has not yet been updated, or a manifest entry might reference missing blobs. Solved this by writing uploaded chunks to temporary staging keys, verifying SHA-256 digests before promoting objects to their final content-addressed paths, and committing manifest rows in SQLite only after all chunks are confirmed. On retry, existing content-addressed chunks are detected and skipped automatically, making pushes idempotent.",
       impact:
-        "Eliminates redundant storage across iterative model checkpoints where >75% of weights remain static between fine-tuning runs.",
+        "Substantially reduces storage and transfer overhead across iterative model checkpoints where most tensor blocks remain unchanged between fine-tuning runs.",
       learned:
-        "Designing storage engines forces extreme discipline around idempotency, endianness, and failure recovery at every I/O boundary.",
+        "Building storage infrastructure is as much about failure recovery and data consistency as it is about the core algorithm. Idempotency, partial writes, and integrity verification shape the reliability of the entire system.",
       nextSteps:
         "Adding parallel multi-part S3 chunk uploads, zstd compression per chunk before CAS write, and a lightweight diff inspector for tensor metadata.",
     },
@@ -119,55 +127,91 @@ export const PROJECTS = [
     status: "LIVE TOOL // PERSONAL",
     stack: ["React", "FastAPI", "SQLite", "Codeforces API", "Tailwind CSS"],
     summary:
-      "Built to stop mindless problem grinding. Aggregates submission telemetry across Codeforces, CodeChef, and LeetCode, surfaces weak algorithmic tags by time-to-solve, and enforces structured post-mortem notes on every failed contest problem.",
+      "Built to make competitive programming practice more deliberate. CP-Compass brings together submission history from Codeforces, CodeChef, and LeetCode to help identify recurring weaknesses, understand problem-solving patterns, and turn unsuccessful attempts into structured post-contest reviews. Rather than just tracking how many problems I've solved, it focuses on what those attempts reveal about how I solve problems.",
     metrics: [
       { label: "SOURCES", value: "CF · CC · LC" },
       { label: "TRACKED", value: "230+ Problems" },
-      { label: "BACKEND", value: "FastAPI + SQLite" },
+      { label: "STORAGE", value: "Local SQLite" },
     ],
     diagramStages: [
       {
         id: "sync",
-        label: "01. Telemetry Sync",
+        label: "01. Submission Sync",
         detail:
-          "Polls platform submission APIs and normalizes verdict codes, problem ratings, and algorithmic tags.",
+          "Pulls submission history on demand via FastAPI endpoints, deduplicating entries by platform submission ID and normalizing problem keys.",
       },
       {
-        id: "decay",
-        label: "02. Weak-Tag Detector",
+        id: "taxonomy",
+        label: "02. Taxonomy & Metadata",
         detail:
-          "Computes weighted accuracy and retry count across DP, Graphs, Greedy, and Number Theory buckets.",
+          "Maps platform-specific tags into a common topic layer while retaining raw platform tags, difficulty ratings, and missing-metadata flags.",
       },
       {
         id: "reflect",
-        label: "03. Mistake Ledger",
+        label: "03. Post-Contest Review",
         detail:
-          "Links WA/TLE verdicts to structured root-cause tags (edge case, off-by-one, wrong greedy invariant).",
+          "Attaches structured failure notes to unsolved or slow problems, separating implementation bugs from approach-discovery gaps.",
       },
       {
-        id: "queue",
-        label: "04. Spaced Upsolve",
+        id: "upsolve",
+        label: "04. Practice & Upsolve Queue",
         detail:
-          "Schedules unsolved contest problems back into a daily upsolve queue based on rating delta.",
+          "Surfaces topic-level patterns across difficulty, attempt history, and solve duration to prioritize which unsolved problems to revisit.",
       },
     ],
+    differentiator: {
+      headline: "Solved ≠ Understood",
+      body: "A problem can be accepted without the underlying concept being understood. Conversely, an unsuccessful attempt can reveal a recurring weakness worth addressing.",
+      questions: [
+        "Which topics consistently take me longer to solve?",
+        "Which problems do I repeatedly fail to solve?",
+        "Am I struggling with implementation or approach discovery?",
+        "Which previously unsolved problems should I revisit?",
+      ],
+    },
+    practiceInsights: {
+      note: "Replace the placeholder topic metrics below with your actual CP-Compass numbers or drop a dashboard screenshot at public/cp-compass-dashboard.png.",
+      screenshotPath: "/cp-compass-dashboard.png",
+      stats: [
+        { label: "TRACKED PROBLEMS", value: "230+" },
+        { label: "PLATFORMS", value: "03 (CF · CC · LC)" },
+        { label: "ACTIVE UPSOLVE QUEUE", value: "Spaced Review" },
+      ],
+      topics: [
+        {
+          topic: "Dynamic Programming",
+          status: "HIGH RETRY / LONGER SOLVE TIME",
+          detail: "State transitions and optimization steps frequently require post-contest review.",
+        },
+        {
+          topic: "Greedy & Constructive",
+          status: "APPROACH DISCOVERY BOTTLENECK",
+          detail: "Fast implementation once invariant is found, but prone to early wrong-answer assumptions.",
+        },
+        {
+          topic: "Graphs & Trees",
+          status: "STEADY ACCURACY",
+          detail: "Consistent solve times on standard traversal and shortest-path variants; edge cases tracked on harder ratings.",
+        },
+      ],
+    },
     caseStudy: {
       problem:
-        "Standard rating graphs tell you *that* you lost rating, not *why*—making it easy to solve 200 comfortable problems while repeatedly failing the same DP state-transition or greedy proof patterns under clock pressure.",
+        "Most competitive programming platforms emphasize ratings, rankings, and solved counts. These metrics say relatively little about recurring weaknesses, time-to-solve patterns, or why a problem remained unsolved. CP-Compass aims to bridge that gap by turning submission history and post-contest reflections into actionable practice insights.",
       constraints:
-        "Zero-friction logging during daily college schedules and instant filtering across hundreds of submissions.",
+        "Low-friction logging during daily college schedules, zero external cloud database overhead, and fast local querying across hundreds of submissions.",
       architecture:
-        "FastAPI ingestion workers normalize platform API responses into SQLite, paired with a minimalist React analytics dashboard.",
+        "On-demand FastAPI sync endpoints fetch submission history from platform APIs and persist records into SQLite. Duplicate submissions are prevented using composite uniqueness constraints on platform name and platform submission ID, while problems are normalized under canonical platform-prefixed keys (such as cf-1920C or lc-300). A curated mapping table links raw platform tags to unified topic categories while preserving the original platform metadata and handling missing or unrated problem fields gracefully. Analytics queries aggregate attempt counts, verdict distributions, problem ratings, and solve-time proxies directly from SQLite.",
       tradeoffs:
-        "Used local SQLite with periodic JSON snapshots instead of cloud Postgres so the tracker works offline on campus Wi-Fi.",
+        "Chose SQLite over a hosted database to keep personal telemetry local, reduce infrastructure overhead, and make the tool usable without a persistent internet connection. Periodic JSON snapshots provide a portable backup of tracked data. One caveat: API synchronization itself still needs connectivity, as offline analytics and offline ingestion are different things.",
       challenges:
-        "Unifying inconsistent tag taxonomies across Codeforces and LeetCode into a single clean skill graph.",
+        "Unifying problem metadata across platforms without losing fidelity. The same problem can carry multiple tags, use different tag names across platforms (such as 'dp' vs. 'Dynamic Programming' or 'dsu' vs. 'Union Find'), lack tags altogether on certain contests, or sit at different levels of specificity. Instead of overwriting raw labels, CP-Compass stores the untouched platform tag payload alongside a many-to-many canonical topic mapping table, allowing cross-platform rollups without losing original granularity.",
       impact:
-        "Turned post-contest upsolving into a repeatable feedback loop across 230+ solved problems and VJTI CP Club practice sets.",
+        "Built a unified view of 230+ tracked problems across competitive programming platforms, bringing submission telemetry, topic-level attempt analysis, and post-contest reflections into one workflow.",
       learned:
-        "The best personal developer tools optimize for fast data entry—if logging a takeaway takes more than 15 seconds, you won't do it.",
+        "Raw counts are noisy unless paired with context. Combining attempt history, problem difficulty, solve duration, and short post-mortem notes creates a tighter feedback loop than a plain solved counter ever could.",
       nextSteps:
-        "Adding automated virtual-contest pacing charts comparing first-AC timestamps against target rating percentiles.",
+        "Adding automated virtual-contest pacing charts comparing first-AC timestamps against target rating percentiles and refining spaced-upsolve intervals.",
     },
     links: {
       repo: "https://github.com/sanvinaik",
@@ -179,30 +223,30 @@ export const EXTRA_CASE_STUDIES = [
   {
     slug: "brainchain",
     index: "EXP-01",
-    title: "BrainChain Research",
+    title: "Brainchain MPI People Pvt. Ltd.",
     subtitle: "3-Stage Asymmetric Vector Retrieval for Collaborator Matchmaking",
     role: "Research Intern",
-    timeframe: "2026 — Present",
+    timeframe: "2026 - Present",
     status: "RESEARCH INTERNSHIP",
     stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
     diagramStages: EXPERIENCE[0].diagramStages,
     caseStudy: {
       problem:
-        "Keyword search misses builders with transferable systems skills, while naive embedding similarity matches people who look identical on paper rather than people whose skills complement a project's missing pieces.",
+        "Keyword search misses builders with transferable systems skills, while standard embedding similarity tends to match profiles that look identical on paper rather than people whose skills fill a project's missing gaps.",
       constraints:
-        "Low query latency (<100ms end-to-end) with cold-start profiles that have minimal text descriptions.",
+        "Query latency needed to stay under 100ms end-to-end while handling cold-start profiles with sparse text descriptions.",
       architecture:
-        "Three-stage funnel: (1) Asymmetric bi-encoder HNSW recall, (2) Complementary skill-gap scoring over repository/project graphs, and (3) Lightweight cross-encoder re-ranking.",
+        "Three-stage pipeline: (1) Asymmetric bi-encoder HNSW recall, (2) Complementary skill-gap scoring over repository and project graphs, and (3) Lightweight cross-encoder re-ranking.",
       tradeoffs:
-        "Separated recall (bi-encoder) from fine-grained interaction (cross-encoder) so expensive attention runs only on the top 25 candidates instead of the entire index.",
+        "Separated candidate recall (bi-encoder) from fine-grained scoring (cross-encoder) so heavier attention runs only on the top 25 candidates instead of the full index.",
       challenges:
-        "Preventing popular generalists from dominating top-K results—mitigated via hubness normalization on embedding cosine distances.",
+        "Keeping broad generalist profiles from dominating top-K results, addressed using hubness normalization on embedding cosine distances.",
       impact:
-        "Significantly higher precision@5 on curated project-to-builder benchmark pairs compared to single-stage dense retrieval.",
+        "Improved precision@5 on curated project-to-builder evaluation pairs compared to single-stage dense retrieval.",
       learned:
-        "In retrieval systems, representation asymmetry and post-retrieval normalization matter just as much as the underlying embedding model.",
+        "In retrieval pipelines, representation asymmetry and post-retrieval normalization matter just as much as the choice of embedding model.",
       nextSteps:
-        "Evaluating learned sparse-dense hybrid weights (SPLADE + dense) for exact framework/library matching.",
+        "Testing learned sparse-dense hybrid weights (SPLADE + dense) for exact framework and library matching.",
     },
     links: {
       repo: "https://github.com/sanvinaik",
@@ -323,19 +367,19 @@ export const CP_AND_ACHIEVEMENTS = {
   achievements: [
     {
       badge: "PROJECT X // SELECTED",
-      title: "Selected for Project X — VJTI Technical Mentorship Program",
+      title: "Selected for Project X - VJTI Technical Mentorship Program",
       detail:
-        "Selected through multi-stage technical proposal review and interviews to build AI-Git—a standalone content-addressed version control engine for large AI/ML artifacts.",
+        "Selected through multi-stage technical proposal review and interviews to build AI-Git, a standalone content-addressed version control engine for large AI/ML artifacts.",
     },
     {
       badge: "CLUB SELECTION // VJTI",
-      title: "Selected Member — VJTI Competitive Programming Club",
+      title: "Selected Member - VJTI Competitive Programming Club",
       detail:
         "Selected into VJTI's Competitive Programming Club; actively solving algorithmic problem sets under strict constraints and organizing hands-on Git & open-source onboarding events for first-year students.",
     },
     {
       badge: "OPEN SOURCE // APACHE",
-      title: "Upstream Contributor — Apache Fineract Core Banking",
+      title: "Upstream Contributor - Apache Fineract Core Banking",
       detail:
         "Authored and merged upstream bug fixes and integration tests across Fineract's savings and general ledger modules.",
     },
@@ -345,7 +389,7 @@ export const CP_AND_ACHIEVEMENTS = {
 export const NOW_ITEMS = [
   {
     tag: "RESEARCH INTERN",
-    text: "Benchmarking asymmetric bi-encoder + cross-encoder retrieval pipelines at BrainChain.",
+    text: "Benchmarking asymmetric bi-encoder + cross-encoder retrieval pipelines at Brainchain MPI People Pvt. Ltd.",
   },
   {
     tag: "OPEN SOURCE",

@@ -1,0 +1,102 @@
+{
+  "lastSynced": "2026-12-09T13:25:42.634Z",
+  "author": "sanvinaik",
+  "repositories": [
+    {
+      "repo": "apache/fineract",
+      "repoUrl": "https://github.com/apache/fineract",
+      "pullsUrl": "https://github.com/apache/fineract/pulls/sanvinaik",
+      "label": "Apache Fineract",
+      "tagline": "Enterprise Core Banking Engine · Java · Spring Boot · JPA · Liquibase",
+      "since": "2026",
+      "counts": {
+        "merged": 7,
+        "active": 1
+      },
+      "merged": [
+        {
+          "number": 7179,
+          "ticket": "FINERACT-3379",
+          "title": "Fix scheduler retry fallback and veto on exhaustion",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/7179",
+          "createdAt": "2026-12-04T18:33:50Z",
+          "mergedAt": "2026-12-07T02:49:55Z",
+          "detail": "Issue [FINERACT 3379](https://issues.apache.org/jira/browse/FINERACT 3379) Description Fixes two bugs in SchedulerWritePlatformServiceJpaRepositoryImpl fallbackProcessJobDetailForExecution when lock retries run out: 1..."
+        },
+        {
+          "number": 7170,
+          "ticket": "FINERACT-3173",
+          "title": "Extract prorated interest calculation from LoanRepaymentScheduleInstallment",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/7170",
+          "createdAt": "2026-12-04T13:07:37Z",
+          "mergedAt": "2026-12-07T01:34:49Z",
+          "detail": "Description Extracts the pure prorated installment interest calculation from LoanRepaymentScheduleInstallment getInterestChargedProratedTill into a stateless calculator class ( org.apache.fineract.portfolio.loanaccoun..."
+        },
+        {
+          "number": 6998,
+          "ticket": "FINERACT-3206",
+          "title": "Reverse accruals for backdated savings transactions",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/6998",
+          "createdAt": "2026-11-21T16:48:34Z",
+          "mergedAt": "2026-12-06T00:51:50Z",
+          "detail": "Description Fixes [FINERACT 3206](https://issues.apache.org/jira/browse/FINERACT 3206), where backdated savings deposits and withdrawals do not reverse subsequent accruals when pivot date configuration is enabled. Thi..."
+        },
+        {
+          "number": 7146,
+          "ticket": "FINERACT-3363",
+          "title": "Fix NullPointerException on backdated savings account withdrawals",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/7146",
+          "createdAt": "2026-12-02T19:00:06Z",
+          "mergedAt": "2026-12-04T16:40:59Z",
+          "detail": "Traced entity persistence timing during backdated withdrawal processing; invoked saveAllAndFlush() prior to journal entry generation so transaction IDs resolve cleanly across JPA providers."
+        },
+        {
+          "number": 6865,
+          "ticket": "FINERACT-3097",
+          "title": "Replace Boolean.TRUE/FALSE with boolean literals",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/6865",
+          "createdAt": "2026-11-09T06:41:30Z",
+          "mergedAt": "2026-11-21T20:05:31Z",
+          "detail": "Description This PR addresses the Error Prone BooleanLiteral warnings reported in the following modules: fineract provider fineract loan fineract working capital loan integration tests Replaced Boolean.TRUE and Boolea..."
+        },
+        {
+          "number": 6810,
+          "ticket": "FINERACT-3029",
+          "title": "Fix read permission resource names",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/6810",
+          "createdAt": "2026-11-03T08:36:54Z",
+          "mergedAt": "2026-11-04T18:02:38Z",
+          "detail": "Description This PR fixes three read permission checks that reference resource names which do not match the corresponding registered permission resource names. The incorrect resource identifiers can cause permission v..."
+        },
+        {
+          "number": 6799,
+          "ticket": "FINERACT-2982",
+          "title": "Restrict capitalized income operations by office hierarchy",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/6799",
+          "createdAt": "2026-10-31T18:21:20Z",
+          "mergedAt": "2026-11-03T15:21:47Z",
+          "detail": "Description This PR addresses FINERACT 2982 by enforcing office hierarchy access restrictions for capitalized income operations on progressive loans. Previously, capitalized income operations did not consistently vali..."
+        }
+      ],
+      "active": [
+        {
+          "number": 7257,
+          "ticket": "FINERACT-3407",
+          "title": "Fix grace period double-counting in flat loan remaining interest calculation",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7257",
+          "createdAt": "2026-12-08T15:02:07Z",
+          "mergedAt": null,
+          "detail": "Description Fixes double counting of overlapping graceOnInterestCharged and graceOnInterestPayment periods when calculating flat equal installment loan repayment schedules ([FINERACT 3407](https://issues.apache.org/ji..."
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export default function About() {
         <div className="space-y-4 text-base leading-relaxed md:col-span-6">
           <p>
             I&apos;m pursuing a B.Tech in Electronics Engineering at VJTI,
-            Mumbai, though most of my hours go into software systems—making life
+            Mumbai, though most of my hours go into software systems, making life
             harder for myself by living in both worlds. What started as
             childhood curiosity with code turned into a habit of wanting to
             understand how things actually work under the hood, from
@@ -34,7 +34,7 @@ export default function About() {
             integration tests to Apache Fineract), systems engineering (
             <span style={{ color: "var(--ink)" }}>AI-Git</span>), and research
             in adaptive vector retrieval at BrainChain. Outside of building, I
-            train in competitive programming through VJTI&apos;s CP Club—and
+            train in competitive programming through VJTI&apos;s CP Club, and
             survive on too much coffee and music on loop.
           </p>
         </div>

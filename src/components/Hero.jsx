@@ -6,9 +6,9 @@ const PROBE_TARGETS = {
     label: "BENCH // OVERVIEW",
     wave: "SINE",
     hash: "e3b0c442",
-    hashNote: "HEAD -> main · portfolio-v1",
-    hashUrl: "https://github.com/",
-    proc: "debugging pivot-date accruals & FastCDC chunking",
+    hashNote: "HEAD -> main · sanvi-portfolio",
+    hashUrl: "https://github.com/sanvinaik",
+    proc: "building AI-Git, contributing to Fineract & BrainChain research",
     statusSummary: "230+ LC · 2★ CC · VJTI CP Club",
     statusDetail: "Active focus: Graphs, DP & Java/C++ systems internals.",
   },
@@ -16,11 +16,11 @@ const PROBE_TARGETS = {
     label: "PROBE // APACHE FINERACT",
     wave: "SQUARE",
     hash: "7146a9c1",
-    hashNote: "FINERACT-3363: saveAllAndFlush pre-journal NPE fix",
-    hashUrl: "https://github.com/apache/fineract/pull/7146",
-    proc: "mvn test -Dtest=SavingsAccrualReversalIntegrationTest",
-    statusSummary: "3+ MERGED PRs · POSTGRES & MARIADB",
-    statusDetail: "Currently working on FINERACT-3206 pivot-date accrual reversals.",
+    hashNote: "Several merged PRs across savings & ledger modules",
+    hashUrl: "https://github.com/apache/fineract/pulls/sanvinaik",
+    proc: "several merged PRs upstream · savings & accrual fixes",
+    statusSummary: "MERGED PRs · POSTGRES & MARIADB",
+    statusDetail: "Upstream bug fixes, JPA persistence flushes & integration tests.",
   },
   aigit: {
     label: "PROBE // AI-GIT ENGINE",
@@ -33,7 +33,7 @@ const PROBE_TARGETS = {
     statusDetail: "Deduplicating multi-GB tensor checkpoints across fine-tunes.",
   },
   brainchain: {
-    label: "PROBE // BRAINCHAIN IR",
+    label: "PROBE // BRAINCHAIN SYSTEMS",
     wave: "SINE",
     hash: "4b227777",
     hashNote: "exp(hnsw): asymmetric dual-encoder + cross-encoder",
@@ -47,8 +47,8 @@ const PROBE_TARGETS = {
 const COMMIT_SAMPLES = [
   {
     hash: "7146a9c1",
-    note: "FINERACT-3363: fix backdated savings withdrawal NPE",
-    url: "https://github.com/apache/fineract/pull/7146",
+    note: "Apache Fineract: several merged PRs upstream",
+    url: "https://github.com/apache/fineract/pulls/sanvinaik",
   },
   {
     hash: "9f86d081",
@@ -57,7 +57,7 @@ const COMMIT_SAMPLES = [
   },
   {
     hash: "4b227777",
-    note: "BrainChain: 3-stage asymmetric HNSW candidate recall",
+    note: "BrainChain Systems: 3-stage asymmetric HNSW recall",
     url: "/work/brainchain",
   },
   {
@@ -126,7 +126,6 @@ export default function Hero() {
       return "M0 36 H 24 V 12 H 54 V 36 H 84 V 12 H 114 V 36 H 144 V 12 H 174 V 36 H 204 V 12 H 220";
     }
     if (currentWave === "CDC_CHUNKS") {
-      // Variable-width content-defined chunk boundaries
       return "M0 38 V 14 H 38 V 38 H 44 V 10 H 102 V 38 H 108 V 18 H 134 V 38 H 140 V 8 H 196 V 38 H 202 V 16 H 220";
     }
     return "M0 24 Q 15 4, 30 24 T 60 24 T 90 24 T 120 24 T 150 24 T 180 24 T 210 24 T 220 24";
@@ -196,59 +195,79 @@ export default function Hero() {
           </p>
 
           {/* Interactive Bio with Keyword X-Ray Probes */}
-          <p
-            className="mt-4 max-w-xl text-base leading-relaxed"
+          <div
+            className="mt-4 max-w-xl space-y-3.5 text-base leading-relaxed"
             style={{ color: "var(--muted)" }}
           >
-            I&apos;m a second-year Electronics Engineering undergrad at VJTI who
-            has been writing code since I was a kid—mostly breaking systems down,
-            building them from scratch, and losing track of time over hard
-            backend and retrieval problems. Currently contributing to{" "}
-            <button
-              type="button"
-              onMouseEnter={() => handleSelectProbe("fineract")}
-              onClick={() => handleSelectProbe("fineract")}
-              className="cursor-crosshair border-b border-dashed font-medium transition-colors"
-              style={{
-                color: activeProbe === "fineract" ? "var(--accent)" : "var(--ink)",
-                borderColor: activeProbe === "fineract" ? "var(--accent)" : "var(--muted)",
-              }}
-            >
-              Apache Fineract
-            </button>
-            , building{" "}
-            <button
-              type="button"
-              onMouseEnter={() => handleSelectProbe("aigit")}
-              onClick={() => handleSelectProbe("aigit")}
-              className="cursor-crosshair border-b border-dashed font-medium transition-colors"
-              style={{
-                color: activeProbe === "aigit" ? "var(--accent)" : "var(--ink)",
-                borderColor: activeProbe === "aigit" ? "var(--accent)" : "var(--muted)",
-              }}
-            >
-              version control for large AI artifacts
-            </button>
-            , and researching vector matchmaking at{" "}
-            <button
-              type="button"
-              onMouseEnter={() => handleSelectProbe("brainchain")}
-              onClick={() => handleSelectProbe("brainchain")}
-              className="cursor-crosshair border-b border-dashed font-medium transition-colors"
-              style={{
-                color: activeProbe === "brainchain" ? "var(--accent)" : "var(--ink)",
-                borderColor: activeProbe === "brainchain" ? "var(--accent)" : "var(--muted)",
-              }}
-            >
-              BrainChain
-            </button>
-            .
-          </p>
+            <p>
+              I&apos;ve been coding since 8th grade, and what started as
+              curiosity has grown into a long-standing fascination with
+              understanding how things work and figuring out how to build them
+              myself. From experimenting with ideas to working on complex
+              systems, I&apos;ve always found myself drawn to the process of
+              breaking problems down and bringing solutions to life.
+            </p>
+            <p>
+              Currently a second-year Electronics Engineering undergraduate at
+              VJTI, contributing to{" "}
+              <button
+                type="button"
+                onMouseEnter={() => handleSelectProbe("fineract")}
+                onClick={() => handleSelectProbe("fineract")}
+                className="cursor-crosshair border-b border-dashed font-medium transition-colors"
+                style={{
+                  color:
+                    activeProbe === "fineract" ? "var(--accent)" : "var(--ink)",
+                  borderColor:
+                    activeProbe === "fineract"
+                      ? "var(--accent)"
+                      : "var(--muted)",
+                }}
+              >
+                Apache Fineract
+              </button>
+              , building{" "}
+              <button
+                type="button"
+                onMouseEnter={() => handleSelectProbe("aigit")}
+                onClick={() => handleSelectProbe("aigit")}
+                className="cursor-crosshair border-b border-dashed font-medium transition-colors"
+                style={{
+                  color:
+                    activeProbe === "aigit" ? "var(--accent)" : "var(--ink)",
+                  borderColor:
+                    activeProbe === "aigit" ? "var(--accent)" : "var(--muted)",
+                }}
+              >
+                AI-Git
+              </button>
+              , and exploring research at{" "}
+              <button
+                type="button"
+                onMouseEnter={() => handleSelectProbe("brainchain")}
+                onClick={() => handleSelectProbe("brainchain")}
+                className="cursor-crosshair border-b border-dashed font-medium transition-colors"
+                style={{
+                  color:
+                    activeProbe === "brainchain"
+                      ? "var(--accent)"
+                      : "var(--ink)",
+                  borderColor:
+                    activeProbe === "brainchain"
+                      ? "var(--accent)"
+                      : "var(--muted)",
+                }}
+              >
+                BrainChain Systems
+              </button>
+              .
+            </p>
+          </div>
 
           {/* Primary Action Links + Copy Email Pill */}
           <div className="mt-8 flex flex-wrap items-center gap-4 font-mono-tech text-xs uppercase tracking-wider">
             <a
-              href="https://github.com/"
+              href="https://github.com/sanvinaik"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 border-b pb-1 font-medium transition-opacity hover:opacity-70"
@@ -257,7 +276,7 @@ export default function Hero() {
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://linkedin.com/"
+              href="https://www.linkedin.com/in/sanvinaik/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 border-b pb-1 font-medium transition-opacity hover:opacity-70"
@@ -314,7 +333,10 @@ export default function Hero() {
               className="flex items-center justify-between border-b pb-3 font-mono-tech text-[11px]"
               style={{ borderColor: "var(--border)", color: "var(--muted)" }}
             >
-              <span className="truncate font-medium" style={{ color: "var(--ink)" }}>
+              <span
+                className="truncate font-medium"
+                style={{ color: "var(--ink)" }}
+              >
                 {probe.label}
               </span>
               <div className="flex items-center gap-2">
@@ -363,7 +385,10 @@ export default function Hero() {
                   backgroundColor: "var(--bg)",
                 }}
               >
-                <svg viewBox="0 0 220 48" className="h-10 w-full overflow-visible">
+                <svg
+                  viewBox="0 0 220 48"
+                  className="h-10 w-full overflow-visible"
+                >
                   <line
                     x1="0"
                     y1="24"
@@ -399,8 +424,14 @@ export default function Hero() {
                   <div className="flex items-center gap-2">
                     <a
                       href={activeHashUrl}
-                      target={activeHashUrl.startsWith("http") ? "_blank" : undefined}
-                      rel={activeHashUrl.startsWith("http") ? "noreferrer" : undefined}
+                      target={
+                        activeHashUrl.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        activeHashUrl.startsWith("http")
+                          ? "noreferrer"
+                          : undefined
+                      }
                       className="font-medium underline underline-offset-2 hover:opacity-75"
                       style={{ color: "var(--ink)" }}
                     >
@@ -444,14 +475,17 @@ export default function Hero() {
                 {statusExpanded && (
                   <p
                     className="mt-1.5 border-t pt-1.5 text-[11px] leading-relaxed"
-                    style={{ borderColor: "var(--border)", color: "var(--muted)" }}
+                    style={{
+                      borderColor: "var(--border)",
+                      color: "var(--muted)",
+                    }}
                   >
                     {probe.statusDetail}
                   </p>
                 )}
               </div>
 
-              {/* Active Process Log (Balances Column Height) */}
+              {/* Active Process Log */}
               <div
                 className="flex items-start gap-2 rounded border px-3 py-2 text-[11px]"
                 style={{

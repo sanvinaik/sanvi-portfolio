@@ -1,15 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Compass, BarChart3 } from "lucide-react";
 import { PROJECTS, EXTRA_CASE_STUDIES } from "../data/portfolioData";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const [imgError, setImgError] = useState(false);
   const project = [...PROJECTS, ...EXTRA_CASE_STUDIES].find((p) => p.slug === slug);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setImgError(false);
   }, [slug]);
 
   if (!project) {
@@ -92,6 +94,141 @@ export default function ProjectDetail() {
         <ArchitectureDiagram stages={project.diagramStages} />
       </div>
 
+      {/* Optional Core Differentiator Block (e.g. Solved != Understood on CP-Compass) */}
+      {project.differentiator && (
+        <section
+          className="mb-10 rounded-xl border p-6 sm:p-8"
+          style={{
+            borderColor: "var(--accent)",
+            backgroundColor: "var(--surface)",
+          }}
+        >
+          <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold tracking-wider uppercase">
+            <Compass className="h-4 w-4" style={{ color: "var(--accent)" }} />
+            <span style={{ color: "var(--accent)" }}>THE CORE DIFFERENTIATOR</span>
+          </div>
+
+          <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+            {project.differentiator.headline}
+          </h2>
+
+          <p
+            className="mt-2.5 text-sm leading-relaxed sm:text-base"
+            style={{ color: "var(--muted)" }}
+          >
+            {project.differentiator.body}
+          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {project.differentiator.questions.map((q, idx) => (
+              <div
+                key={idx}
+                className="rounded-lg border p-3.5 text-sm leading-snug"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--bg)",
+                }}
+              >
+                <span
+                  className="mr-2 font-mono-tech text-xs font-semibold"
+                  style={{ color: "var(--accent)" }}
+                >
+                  0{idx + 1}.
+                </span>
+                {q}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Optional Practice Insights / Dashboard Preview Block */}
+      {project.practiceInsights && (
+        <section
+          className="mb-10 rounded-xl border p-6 sm:p-8"
+          style={{
+            borderColor: "var(--border)",
+            backgroundColor: "var(--surface)",
+          }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style={{ borderColor: "var(--border)" }}>
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold tracking-wider uppercase">
+              <BarChart3 className="h-4 w-4" style={{ color: "var(--accent)" }} />
+              <span>PRACTICE INSIGHTS // SAMPLE TELEMETRY VIEW</span>
+            </div>
+            <span className="font-mono-tech text-[11px]" style={{ color: "var(--muted)" }}>
+              LOCAL SQLITE SNAPSHOT
+            </span>
+          </div>
+
+          <div className="my-5 grid gap-3 sm:grid-cols-3">
+            {project.practiceInsights.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-lg border p-3.5"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--bg)",
+                }}
+              >
+                <div className="font-mono-tech text-[11px]" style={{ color: "var(--muted)" }}>
+                  {stat.label}
+                </div>
+                <div className="font-display mt-1 text-xl font-bold">
+                  {stat.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Renders real dashboard screenshot automatically once placed in public/cp-compass-dashboard.png */}
+          {!imgError && project.practiceInsights.screenshotPath && (
+            <div className="mb-5 overflow-hidden rounded-lg border" style={{ borderColor: "var(--border)" }}>
+              <img
+                src={project.practiceInsights.screenshotPath}
+                alt="CP-Compass Practice Insights Dashboard"
+                onError={() => setImgError(true)}
+                className="w-full object-cover"
+              />
+            </div>
+          )}
+
+          <div className="space-y-3">
+            <div className="font-mono-tech text-xs uppercase" style={{ color: "var(--muted)" }}>
+              TOPIC-LEVEL ANALYTICS BREAKDOWN
+            </div>
+            {project.practiceInsights.topics.map((item) => (
+              <div
+                key={item.topic}
+                className="flex flex-col justify-between gap-2 rounded-lg border p-3.5 sm:flex-row sm:items-center"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--bg)",
+                }}
+              >
+                <div>
+                  <div className="font-display font-semibold">{item.topic}</div>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                    {item.detail}
+                  </p>
+                </div>
+                <span
+                  className="shrink-0 rounded border px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase"
+                  style={{
+                    borderColor: "var(--border)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  {item.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8 Structured Engineering Sections */}
       <div className="space-y-8">
         {sections.map((sec) => (
           <section

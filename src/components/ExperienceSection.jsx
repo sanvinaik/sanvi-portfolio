@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, FlaskConical } from "lucide-react";
+import { ArrowUpRight, FlaskConical, FileText } from "lucide-react";
 import { EXPERIENCE } from "../data/portfolioData";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 
@@ -61,7 +61,28 @@ export default function ExperienceSection() {
                   </span>
                 </div>
 
-                <span style={{ color: "var(--muted)" }}>{exp.location}</span>
+                <div className="flex items-center gap-3">
+                  <span style={{ color: "var(--muted)" }}>{exp.location}</span>
+                  {exp.offerLetterUrl && (
+                    <a
+                      href={exp.offerLetterUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] font-medium uppercase transition-opacity hover:opacity-75"
+                      style={{
+                        borderColor: "var(--border)",
+                        backgroundColor: "var(--bg)",
+                        color: "var(--ink)",
+                      }}
+                    >
+                      <FileText
+                        className="h-3 w-3"
+                        style={{ color: "var(--accent)" }}
+                      />
+                      Offer Letter <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <div className="my-6">

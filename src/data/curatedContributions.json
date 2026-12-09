@@ -1,0 +1,7 @@
+{
+  "apache/fineract#7146": {
+    "ticket": "FINERACT-3363",
+    "title": "Fix NullPointerException on backdated savings account withdrawals",
+    "detail": "Traced entity persistence timing during backdated withdrawal processing; invoked saveAllAndFlush() prior to journal entry generation so transaction IDs resolve cleanly across JPA providers."
+  }
+}
