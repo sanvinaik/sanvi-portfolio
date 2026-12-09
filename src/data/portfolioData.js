@@ -15,7 +15,7 @@ export const EXPERIENCE = [
       "Added a co-build graph re-weighting step that rewards complementary skills and reduces hubness bias instead of relying only on keyword overlap.",
       "Integrated a lightweight cross-encoder re-ranker over the top-K candidates to improve precision@5 while keeping query latency under 100ms.",
     ],
-    stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
+    stack: ["Python", "PyTorch", "HNSW / Vector Search", "SentenceTransformers", "FastAPI"],
     diagramStages: [
       {
         id: "encode",
@@ -125,7 +125,7 @@ export const PROJECTS = [
     role: "Solo Builder",
     timeframe: "2026",
     status: "LIVE TOOL // PERSONAL",
-    stack: ["React", "FastAPI", "SQLite", "Codeforces API", "Tailwind CSS"],
+    stack: ["Python", "FastAPI", "SQLite", "Codeforces API"],
     summary:
       "Built to make competitive programming practice more deliberate. CP-Compass brings together submission history from Codeforces, CodeChef, and LeetCode to help identify recurring weaknesses, understand problem-solving patterns, and turn unsuccessful attempts into structured post-contest reviews. Rather than just tracking how many problems I've solved, it focuses on what those attempts reveal about how I solve problems.",
     metrics: [
@@ -228,7 +228,7 @@ export const EXTRA_CASE_STUDIES = [
     role: "Research Intern",
     timeframe: "2026 - Present",
     status: "RESEARCH INTERNSHIP",
-    stack: ["Python", "PyTorch", "HNSW / Vector DB", "SentenceTransformers", "FastAPI"],
+    stack: ["Python", "PyTorch", "HNSW / Vector Search", "SentenceTransformers", "FastAPI"],
     diagramStages: EXPERIENCE[0].diagramStages,
     caseStudy: {
       problem:
@@ -256,7 +256,7 @@ export const EXTRA_CASE_STUDIES = [
 
 export const OPEN_SOURCE = {
   project: "Apache Fineract",
-  tagline: "Enterprise Core Banking Engine · Java 21 · Spring Boot · JPA · Liquibase",
+  tagline: "Enterprise Core Banking Engine · Java 21 · SQL · Liquibase · Gradle",
   repoUrl: "https://github.com/apache/fineract",
   summary:
     "Contributing bug fixes, persistence lifecycle flushes, scheduler retry safeguards, and multi-database integration tests (PostgreSQL & MariaDB) to Apache Fineract's core savings, loan, and accounting engines.",
@@ -267,7 +267,7 @@ export const OPEN_SOURCE = {
       status: "MERGED",
       title: "Fix NullPointerException on backdated savings account withdrawals",
       detail:
-        "Traced entity persistence timing during backdated withdrawal processing; invoked saveAllAndFlush() prior to journal entry generation so transaction IDs resolve cleanly across JPA providers.",
+        "Traced entity persistence timing during backdated withdrawal processing; invoked saveAllAndFlush() prior to journal entry generation so transaction IDs resolve cleanly across database providers.",
       url: "https://github.com/apache/fineract/pull/7146",
     },
     {
@@ -294,7 +294,7 @@ export const OPEN_SOURCE = {
       status: "ACTIVE",
       title: "Decouple domain calculation logic from loan persistence entities",
       detail:
-        "Extracting pure financial calculation routines out of heavy JPA entity classes into isolated, unit-testable domain services.",
+        "Extracting pure financial calculation routines out of heavy domain entity classes into isolated, unit-testable domain services.",
       url: "https://github.com/apache/fineract",
     },
   ],
@@ -303,14 +303,12 @@ export const OPEN_SOURCE = {
 export const TECH_STACK = [
   {
     category: "LANGUAGES",
-    items: ["C++", "Java 21", "Python", "SQL", "JavaScript (ES6+)", "C"],
+    items: ["C++", "Java", "Python", "SQL", "C"],
   },
   {
     category: "BACKEND & STORAGE",
     items: [
-      "Spring Boot",
       "FastAPI",
-      "JPA / Hibernate",
       "PostgreSQL",
       "MariaDB",
       "SQLite (WAL)",
@@ -337,70 +335,84 @@ export const TECH_STACK = [
       "Gradle / Maven",
       "Linux / PowerShell",
       "FastCDC / CAS",
-      "React",
-      "Tailwind CSS",
+      "Streamlit",
     ],
   },
 ];
 
-export const CP_AND_ACHIEVEMENTS = {
+export const MILESTONES = {
   platforms: [
     {
       name: "LeetCode",
       metric: "230+ Solved",
-      focus: "Graphs, Dynamic Programming, Trees & Sliding Window",
+      submetric: "Consistent Practice",
+      focus: "Graphs · Dynamic Programming · Trees · Sliding Window",
       url: "https://leetcode.com/",
     },
     {
       name: "CodeChef",
       metric: "2★ Rated",
-      focus: "Div-3 / Div-2 Contests & Constructive Algorithms",
+      submetric: "1410+ Rating",
+      focus: "Division 3 Contests · Constructive Algorithms",
       url: "https://www.codechef.com/",
     },
     {
       name: "Codeforces",
-      metric: "Active",
-      focus: "Speed Implementation, Math & Greedy Invariants",
+      metric: "850+ Rating",
+      submetric: "Active Competitor",
+      focus: "Implementation · Mathematics · Greedy · Problem Solving",
       url: "https://codeforces.com/",
     },
   ],
-  achievements: [
+  selections: [
     {
-      badge: "PROJECT X // SELECTED",
-      title: "Selected for Project X - VJTI Technical Mentorship Program",
+      badge: "PROJECT X // VJTI",
+      highlight: "TECHNICAL MENTORSHIP",
+      title: "Selected - Project X Technical Mentorship Program",
       detail:
-        "Selected through multi-stage technical proposal review and interviews to build AI-Git, a standalone content-addressed version control engine for large AI/ML artifacts.",
+        "Selected through a multi-stage technical proposal review and interview process to develop AI-Git, a standalone content-addressed version control system for large AI/ML artifacts.",
     },
     {
-      badge: "CLUB SELECTION // VJTI",
-      title: "Selected Member - VJTI Competitive Programming Club",
+      badge: "COMMUNITY // VJTI",
+      highlight: "ONLY 5 SELECTED IN FY · RE-SELECTED IN SY",
+      title: "Competitive Programming Club - Selected Member",
       detail:
-        "Selected into VJTI's Competitive Programming Club; actively solving algorithmic problem sets under strict constraints and organizing hands-on Git & open-source onboarding events for first-year students.",
-    },
-    {
-      badge: "OPEN SOURCE // APACHE",
-      title: "Upstream Contributor - Apache Fineract Core Banking",
-      detail:
-        "Authored and merged upstream bug fixes and integration tests across Fineract's savings and general ledger modules.",
+        "Selected among only 5 students across the entire first-year batch, and re-selected in second year through a competitive programming contest and 45-day consistency challenge. Participated in algorithmic problem-solving sessions and organized hands-on Git and open-source onboarding sessions for first-year students.",
     },
   ],
 };
 
 export const NOW_ITEMS = [
   {
-    tag: "RESEARCH INTERN",
-    text: "Benchmarking asymmetric bi-encoder + cross-encoder retrieval pipelines at Brainchain MPI People Pvt. Ltd.",
+    index: "01",
+    tag: "RESEARCH",
+    focus: "Asymmetric retrieval · Bi-encoders · Cross-encoders",
+    context: "BrainChain Systems",
+    detail:
+      "Working on benchmarking asymmetric bi-encoder and cross-encoder retrieval pipelines at BrainChain Systems, exploring retrieval quality and ranking performance.",
   },
   {
+    index: "02",
     tag: "OPEN SOURCE",
-    text: "Shipping savings accrual reversal fixes (FINERACT-3206) and loan domain refactors upstream in Apache Fineract.",
+    focus: "Savings accruals · Persistence · Domain refactoring",
+    context: "Apache Fineract",
+    detail:
+      "Contributing to Apache Fineract, currently working on savings accrual reversal logic, persistence issues, and domain-level refactoring.",
   },
   {
+    index: "03",
     tag: "SYSTEMS",
-    text: "Building out the standalone C++ FastCDC + SQLite storage engine for AI-Git under Project X.",
+    focus: "C++ · FastCDC · SHA-256 · SQLite",
+    context: "AI-Git / Project X",
+    detail:
+      "Developing AI-Git, a standalone C++ content-addressed storage and version control engine for large AI artifacts, using FastCDC, SHA-256 and SQLite.",
   },
   {
+    index: "04",
     tag: "ACADEMICS",
-    text: "Second-year B.Tech Electronics Engineering at VJTI, Mumbai (8.66 CGPA) + weekly CP Club contest upsolving.",
+    focus: "Electronics Engineering · Competitive Programming",
+    context: "VJTI Mumbai",
+    detail:
+      "Pursuing a B.Tech in Electronics Engineering at VJTI, Mumbai (8.66 CGPA), alongside competitive programming practice and weekly contest upsolving.",
   },
 ];

@@ -1,10 +1,10 @@
 import { ArrowUpRight, Award } from "lucide-react";
-import { CP_AND_ACHIEVEMENTS, NOW_ITEMS } from "../data/portfolioData";
+import { MILESTONES, NOW_ITEMS } from "../data/portfolioData";
 
 export default function CpAndNow() {
   return (
     <>
-      {/* 06 // CP & ACHIEVEMENTS */}
+      {/* 06 // MILESTONES */}
       <section
         id="achievements"
         className="border-t"
@@ -17,22 +17,23 @@ export default function CpAndNow() {
                 className="font-mono-tech text-xs tracking-widest uppercase"
                 style={{ color: "var(--muted)" }}
               >
-                06 // CP &amp; ACHIEVEMENTS
+                06 // MILESTONES
               </span>
               <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                Competitive Programming &amp; Milestones
+                Competitive Programming &amp; Selections
               </h2>
             </div>
             <span
               className="font-mono-tech text-xs"
               style={{ color: "var(--muted)" }}
             >
-              VJTI MUMBAI · SELECTIONS &amp; TELEMETRY
+              VJTI MUMBAI · ALGORITHMIC PROBLEM SOLVING
             </span>
           </div>
 
+          {/* Competitive Programming 3-Column Telemetry */}
           <div className="mb-10 grid gap-4 sm:grid-cols-3">
-            {CP_AND_ACHIEVEMENTS.platforms.map((p) => (
+            {MILESTONES.platforms.map((p) => (
               <a
                 key={p.name}
                 href={p.url}
@@ -45,17 +46,34 @@ export default function CpAndNow() {
                 }}
               >
                 <div className="flex items-center justify-between font-mono-tech text-xs">
-                  <span style={{ color: "var(--muted)" }}>{p.name}</span>
+                  <span
+                    className="font-semibold tracking-wider uppercase"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    {p.name}
+                  </span>
                   <ArrowUpRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     style={{ color: "var(--accent)" }}
                   />
                 </div>
-                <div className="font-display mt-2 text-2xl font-bold">
-                  {p.metric}
+
+                <div className="mt-2 flex items-baseline gap-2.5">
+                  <span className="font-display text-2xl font-bold sm:text-3xl">
+                    {p.metric}
+                  </span>
+                  {p.submetric && (
+                    <span
+                      className="font-mono-tech text-xs"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      · {p.submetric}
+                    </span>
+                  )}
                 </div>
+
                 <p
-                  className="mt-1.5 text-xs leading-relaxed"
+                  className="mt-2 text-xs leading-relaxed"
                   style={{ color: "var(--muted)" }}
                 >
                   {p.focus}
@@ -64,45 +82,57 @@ export default function CpAndNow() {
             ))}
           </div>
 
-          <div
-            className="divide-y rounded-xl border"
-            style={{
-              borderColor: "var(--border)",
-              backgroundColor: "var(--surface)",
-            }}
-          >
-            {CP_AND_ACHIEVEMENTS.achievements.map((item) => (
+          {/* Selective Achievements & Community Responsibility */}
+          <div className="space-y-4">
+            {MILESTONES.selections.map((item) => (
               <div
                 key={item.badge}
-                className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6"
-                style={{ borderColor: "var(--border)" }}
+                className="rounded-xl border p-6 sm:p-7"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--surface)",
+                }}
               >
-                <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs font-semibold sm:w-52">
-                  <Award
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: "var(--accent)" }}
-                  />
-                  <span style={{ color: "var(--accent)" }}>{item.badge}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+                  <div className="flex items-center gap-2 font-semibold">
+                    <Award
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: "var(--accent)" }}
+                    />
+                    <span style={{ color: "var(--accent)" }}>{item.badge}</span>
+                  </div>
+
+                  {item.highlight && (
+                    <span
+                      className="rounded border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase"
+                      style={{
+                        borderColor: "var(--accent)",
+                        backgroundColor: "var(--bg)",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      {item.highlight}
+                    </span>
+                  )}
                 </div>
 
-                <div>
-                  <h3 className="font-display text-lg font-semibold">
-                    {item.title}
-                  </h3>
-                  <p
-                    className="mt-1 text-sm leading-relaxed"
-                    style={{ color: "var(--muted)" }}
-                  >
-                    {item.detail}
-                  </p>
-                </div>
+                <h3 className="font-display mt-3 text-xl font-bold tracking-tight sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p
+                  className="mt-2 max-w-3xl text-sm leading-relaxed sm:text-base"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {item.detail}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 07 // NOW */}
+      {/* 07 // NOW (Live Activity Log) */}
       <section
         id="now"
         className="bg-editorial-rails border-t"
@@ -111,44 +141,85 @@ export default function CpAndNow() {
           backgroundColor: "color-mix(in srgb, var(--surface) 40%, var(--bg))",
         }}
       >
-        <div className="mx-auto grid max-w-5xl gap-8 px-6 py-16 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          {/* Header */}
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2.5 font-mono-tech text-xs tracking-widest uppercase">
+                <span style={{ color: "var(--muted)" }}>07 // NOW</span>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px]"
+                  style={{
+                    borderColor: "var(--border)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: "var(--accent)" }}
+                  />
+                  CURRENTLY ACTIVE
+                </span>
+              </div>
+
+              <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                What I&apos;m working on.
+              </h2>
+            </div>
+
             <span
-              className="font-mono-tech text-xs tracking-widest uppercase"
-              style={{ color: "var(--muted)" }}
-            >
-              07 // NOW
-            </span>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Current Focus
-            </h2>
-            <p
-              className="mt-2 font-mono-tech text-xs"
+              className="font-mono-tech text-xs"
               style={{ color: "var(--muted)" }}
             >
               UPDATED DEC 2026 · MUMBAI
-            </p>
+            </span>
           </div>
 
-          <div className="space-y-4 md:col-span-8">
+          {/* Live Activity Log Table */}
+          <div
+            className="divide-y rounded-xl border"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+            }}
+          >
             {NOW_ITEMS.map((item) => (
               <div
-                key={item.tag}
-                className="flex flex-col gap-1.5 rounded-lg border p-4 sm:flex-row sm:items-baseline sm:gap-4"
-                style={{
-                  borderColor: "var(--border)",
-                  backgroundColor: "var(--surface)",
-                }}
+                key={item.index}
+                className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6"
+                style={{ borderColor: "var(--border)" }}
               >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-xs">
+                    <span style={{ color: "var(--muted)" }}>{item.index}</span>
+                    <span
+                      className="font-semibold tracking-wider uppercase"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      {item.tag}
+                    </span>
+                    <span style={{ color: "var(--muted)" }}>· {item.focus}</span>
+                  </div>
+
+                  <p
+                    className="max-w-2xl text-sm leading-relaxed"
+                    style={{ color: "var(--ink)" }}
+                  >
+                    {item.detail}
+                  </p>
+                </div>
+
                 <span
-                  className="shrink-0 font-mono-tech text-[11px] font-semibold tracking-wider uppercase"
-                  style={{ color: "var(--accent)" }}
+                  className="shrink-0 self-start rounded border px-2.5 py-1 font-mono-tech text-[11px] font-medium"
+                  style={{
+                    borderColor: "var(--border)",
+                    backgroundColor: "var(--bg)",
+                    color: "var(--muted)",
+                  }}
                 >
-                  [{item.tag}]
+                  {item.context}
                 </span>
-                <p className="text-sm leading-relaxed sm:text-base">
-                  {item.text}
-                </p>
               </div>
             ))}
           </div>
