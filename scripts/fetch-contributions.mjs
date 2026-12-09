@@ -29,16 +29,6 @@ function extractJiraTicket(title = "", body = "") {
   return match ? match[1] : null;
 }
 
-function summarizeBody(body = "") {
-  if (!body) return "";
-  const cleaned = body
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/[#>*`_-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return cleaned.length > 220 ? `${cleaned.slice(0, 217)}...` : cleaned;
-}
-
 async function searchIssues(query) {
   const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&per_page=100&sort=updated&order=desc`;
   const res = await fetch(url, { headers });
@@ -76,7 +66,6 @@ async function run() {
         url: item.html_url,
         createdAt: item.created_at,
         mergedAt: item.pull_request?.merged_at || item.closed_at || null,
-        detail: custom.detail || summarizeBody(item.body),
       };
     };
 
@@ -109,7 +98,6 @@ async function run() {
     repositories,
   };
 
-  // Compare ignoring timestamp so git only commits when PR data actually changes
   if (fs.existsSync(OUTPUT_PATH)) {
     const existing = JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8"));
     const { lastSynced, ...existingComparable } = existing;

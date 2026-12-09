@@ -15,7 +15,7 @@ function ContributionRow({ item, isMerged }) {
 
   return (
     <div
-      className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-start sm:p-6"
+      className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center sm:px-6 sm:py-4"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="space-y-1.5">
@@ -54,16 +54,9 @@ function ContributionRow({ item, isMerged }) {
           )}
         </div>
 
-        <h4 className="font-display text-lg font-semibold">{item.title}</h4>
-
-        {item.detail && (
-          <p
-            className="max-w-2xl text-sm leading-relaxed"
-            style={{ color: "var(--muted)" }}
-          >
-            {item.detail}
-          </p>
-        )}
+        <h4 className="font-display text-base font-semibold sm:text-lg">
+          {item.title}
+        </h4>
       </div>
 
       <a
