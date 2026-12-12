@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-09T13:28:53.992Z",
+  "lastSynced": "2026-12-12T13:58:11.363Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "since": "2026",
       "counts": {
         "merged": 7,
-        "active": 1
+        "active": 2
       },
       "merged": [
         {
@@ -79,6 +79,15 @@
         }
       ],
       "active": [
+        {
+          "number": 7354,
+          "ticket": "FINERACT-3364",
+          "title": "Align charge creation and update validation rules",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7354",
+          "createdAt": "2026-12-12T09:55:54Z",
+          "mergedAt": null
+        },
         {
           "number": 7257,
           "ticket": "FINERACT-3407",
