@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-12T13:58:11.363Z",
+  "lastSynced": "2026-12-13T07:23:18.060Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "since": "2026",
       "counts": {
         "merged": 7,
-        "active": 2
+        "active": 3
       },
       "merged": [
         {
@@ -79,6 +79,15 @@
         }
       ],
       "active": [
+        {
+          "number": 7357,
+          "ticket": "FINERACT-3572",
+          "title": "Use repayment period frequency instead of loan term frequency in cumulative loan schedule",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7357",
+          "createdAt": "2026-12-12T13:58:50Z",
+          "mergedAt": null
+        },
         {
           "number": 7354,
           "ticket": "FINERACT-3364",
