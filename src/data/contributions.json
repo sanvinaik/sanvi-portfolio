@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-13T07:23:18.060Z",
+  "lastSynced": "2026-12-16T16:48:36.674Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "since": "2026",
       "counts": {
         "merged": 7,
-        "active": 3
+        "active": 4
       },
       "merged": [
         {
@@ -79,6 +79,15 @@
         }
       ],
       "active": [
+        {
+          "number": 7422,
+          "ticket": "FINERACT-3604",
+          "title": "Validate minCap <= maxCap on charges and round capped loan charge amounts",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7422",
+          "createdAt": "2026-12-16T13:40:18Z",
+          "mergedAt": null
+        },
         {
           "number": 7357,
           "ticket": "FINERACT-3572",
