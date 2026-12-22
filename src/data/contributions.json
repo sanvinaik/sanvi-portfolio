@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-16T16:48:36.674Z",
+  "lastSynced": "2026-12-22T13:38:23.458Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "since": "2026",
       "counts": {
         "merged": 7,
-        "active": 4
+        "active": 5
       },
       "merged": [
         {
@@ -79,6 +79,15 @@
         }
       ],
       "active": [
+        {
+          "number": 7503,
+          "ticket": "FINERACT-3634",
+          "title": "Remove broken getStuckJobCountByJobName and harden stuck job recovery",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7503",
+          "createdAt": "2026-12-22T08:36:34Z",
+          "mergedAt": null
+        },
         {
           "number": 7422,
           "ticket": "FINERACT-3604",
