@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-22T13:38:23.458Z",
+  "lastSynced": "2026-12-29T23:12:50.907Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -10,10 +10,19 @@
       "tagline": "Enterprise Core Banking Engine · Java · Spring Boot · JPA · Liquibase",
       "since": "2026",
       "counts": {
-        "merged": 7,
+        "merged": 8,
         "active": 5
       },
       "merged": [
+        {
+          "number": 7354,
+          "ticket": "FINERACT-3364",
+          "title": "Align charge creation and update validation rules",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/7354",
+          "createdAt": "2026-12-12T09:55:54Z",
+          "mergedAt": "2026-12-29T22:33:46Z"
+        },
         {
           "number": 7179,
           "ticket": "FINERACT-3379",
@@ -80,6 +89,15 @@
       ],
       "active": [
         {
+          "number": 7653,
+          "ticket": "FINERACT-3801",
+          "title": "Enforce stuckRetryThreshold per job instance in getStuckJobIdsByJobName",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7653",
+          "createdAt": "2026-12-29T14:47:02Z",
+          "mergedAt": null
+        },
+        {
           "number": 7503,
           "ticket": "FINERACT-3634",
           "title": "Remove broken getStuckJobCountByJobName and harden stuck job recovery",
@@ -104,15 +122,6 @@
           "status": "IN REVIEW",
           "url": "https://github.com/apache/fineract/pull/7357",
           "createdAt": "2026-12-12T13:58:50Z",
-          "mergedAt": null
-        },
-        {
-          "number": 7354,
-          "ticket": "FINERACT-3364",
-          "title": "Align charge creation and update validation rules",
-          "status": "IN REVIEW",
-          "url": "https://github.com/apache/fineract/pull/7354",
-          "createdAt": "2026-12-12T09:55:54Z",
           "mergedAt": null
         },
         {
