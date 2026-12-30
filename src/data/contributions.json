@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-29T23:12:50.907Z",
+  "lastSynced": "2026-12-30T13:47:54.714Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -11,7 +11,7 @@
       "since": "2026",
       "counts": {
         "merged": 8,
-        "active": 5
+        "active": 6
       },
       "merged": [
         {
@@ -88,6 +88,15 @@
         }
       ],
       "active": [
+        {
+          "number": 7674,
+          "ticket": "FINERACT-3816",
+          "title": "Mark stuck tasklet jobs as FAILED before restarting",
+          "status": "IN REVIEW",
+          "url": "https://github.com/apache/fineract/pull/7674",
+          "createdAt": "2026-12-30T06:19:07Z",
+          "mergedAt": null
+        },
         {
           "number": 7653,
           "ticket": "FINERACT-3801",
