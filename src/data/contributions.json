@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-30T13:47:54.714Z",
+  "lastSynced": "2026-12-31T13:59:40.816Z",
   "author": "sanvinaik",
   "repositories": [
     {
@@ -10,10 +10,19 @@
       "tagline": "Enterprise Core Banking Engine · Java · Spring Boot · JPA · Liquibase",
       "since": "2026",
       "counts": {
-        "merged": 8,
-        "active": 6
+        "merged": 9,
+        "active": 5
       },
       "merged": [
+        {
+          "number": 7503,
+          "ticket": "FINERACT-3634",
+          "title": "Remove broken getStuckJobCountByJobName and harden stuck job recovery",
+          "status": "MERGED",
+          "url": "https://github.com/apache/fineract/pull/7503",
+          "createdAt": "2026-12-22T08:36:34Z",
+          "mergedAt": "2026-12-31T11:58:47Z"
+        },
         {
           "number": 7354,
           "ticket": "FINERACT-3364",
@@ -104,15 +113,6 @@
           "status": "IN REVIEW",
           "url": "https://github.com/apache/fineract/pull/7653",
           "createdAt": "2026-12-29T14:47:02Z",
-          "mergedAt": null
-        },
-        {
-          "number": 7503,
-          "ticket": "FINERACT-3634",
-          "title": "Remove broken getStuckJobCountByJobName and harden stuck job recovery",
-          "status": "IN REVIEW",
-          "url": "https://github.com/apache/fineract/pull/7503",
-          "createdAt": "2026-12-22T08:36:34Z",
           "mergedAt": null
         },
         {
